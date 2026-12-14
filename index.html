@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Currency Converter | Darpan Bhandari</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/svg+xml" href="https://gojiradarpan.github.io/my-website/logo.svg">
+</head>
+<body>
+  <div class="page">
+    <nav class="site-nav">
+      <a class="home" href="https://gojiradarpan.github.io/my-website/"><img src="https://gojiradarpan.github.io/my-website/logo.svg" alt="">Darpan Bhandari</a>
+      <a href="https://gojiradarpan.github.io/my-website/projects/personal-projects/">Personal Projects</a>
+    </nav>
+
+    <h1>Currency Converter</h1>
+    <p class="intro">Convert between US dollars, euros and Nepali rupees with the latest Nepal Rastra Bank rates.</p>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Rates in NPR</h2>
+        <span id="status">Loading...</span>
+      </div>
+      <div class="lines">
+        <div class="line"><span>USD selling rate</span><strong id="usdSell">-</strong></div>
+        <div class="line"><span>EUR buying rate</span><strong id="eurBuy">-</strong></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>USD ↔ EUR</h2>
+      <div class="field">
+        <label for="margin">Margin (%)</label>
+        <input type="number" id="margin" step="any" min="0" placeholder="e.g. 15" oninput="calculate()">
+      </div>
+      <div class="lines">
+        <div class="line"><span>1 USD = EUR</span><strong id="usdEur">-</strong></div>
+        <div class="line highlight"><span>1 USD = EUR with margin</span><strong id="usdEurMargin">-</strong></div>
+        <div class="line"><span>1 EUR = USD</span><strong id="eurUsd">-</strong></div>
+        <div class="line highlight"><span>1 EUR = USD with margin</span><strong id="eurUsdMargin">-</strong></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Convert an amount</h2>
+      <div class="tabs" id="fromTabs">
+        <button class="tab active" onclick="setFrom('USD')">From USD</button>
+        <button class="tab" onclick="setFrom('EUR')">From EUR</button>
+      </div>
+      <div class="field">
+        <label for="amount" id="amountLabel">Amount (USD)</label>
+        <input type="number" id="amount" step="any" min="0" value="100" oninput="calculate()">
+      </div>
+      <div class="lines">
+        <div class="line"><span>In NPR</span><strong id="resultNpr">-</strong></div>
+        <div class="line"><span id="otherLabel">In EUR</span><strong id="resultOther">-</strong></div>
+        <div class="line highlight"><span id="otherMarginLabel">In EUR with margin</span><strong id="resultOtherMargin">-</strong></div>
+      </div>
+    </div>
+
+    <p class="info"><strong>How it works:</strong> it uses the USD selling rate and the EUR buying rate from Nepal Rastra Bank. USD → EUR is USD sell ÷ EUR buy, and the margin raises the rate by that percentage.<br>
+    Rates are published once a day and are for reference only.</p>
+
+    <footer>Built by Darpan Bhandari</footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
