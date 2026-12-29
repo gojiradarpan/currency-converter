@@ -31,16 +31,19 @@
     </div>
 
     <div class="panel">
-      <h2>USD ↔ EUR</h2>
+      <h2>Best rates</h2>
       <div class="field">
         <label for="margin">Margin (%)</label>
         <input type="number" id="margin" step="any" min="0" placeholder="e.g. 15" oninput="calculate()">
       </div>
       <div class="lines">
-        <div class="line"><span>1 USD = EUR</span><strong id="usdEur">-</strong></div>
-        <div class="line highlight"><span>1 USD = EUR with margin</span><strong id="usdEurMargin">-</strong></div>
-        <div class="line"><span>1 EUR = USD</span><strong id="eurUsd">-</strong></div>
-        <div class="line highlight"><span>1 EUR = USD with margin</span><strong id="eurUsdMargin">-</strong></div>
+        <div class="rate-row"><span></span><span>Rate</span><span>With margin</span></div>
+        <div class="rate-row"><span>1 USD = EUR</span><strong id="USD-EUR">-</strong><strong class="with-margin" id="USD-EUR-margin">-</strong></div>
+        <div class="rate-row"><span>1 USD = NPR</span><strong id="USD-NPR">-</strong><strong class="with-margin" id="USD-NPR-margin">-</strong></div>
+        <div class="rate-row"><span>1 EUR = USD</span><strong id="EUR-USD">-</strong><strong class="with-margin" id="EUR-USD-margin">-</strong></div>
+        <div class="rate-row"><span>1 EUR = NPR</span><strong id="EUR-NPR">-</strong><strong class="with-margin" id="EUR-NPR-margin">-</strong></div>
+        <div class="rate-row"><span>1 NPR = USD</span><strong id="NPR-USD">-</strong><strong class="with-margin" id="NPR-USD-margin">-</strong></div>
+        <div class="rate-row"><span>1 NPR = EUR</span><strong id="NPR-EUR">-</strong><strong class="with-margin" id="NPR-EUR-margin">-</strong></div>
       </div>
     </div>
 
@@ -49,20 +52,21 @@
       <div class="tabs" id="fromTabs">
         <button class="tab active" onclick="setFrom('USD')">From USD</button>
         <button class="tab" onclick="setFrom('EUR')">From EUR</button>
+        <button class="tab" onclick="setFrom('NPR')">From NPR</button>
       </div>
       <div class="field">
         <label for="amount" id="amountLabel">Amount (USD)</label>
         <input type="number" id="amount" step="any" min="0" value="100" oninput="calculate()">
       </div>
       <div class="lines">
-        <div class="line"><span>In NPR</span><strong id="resultNpr">-</strong></div>
-        <div class="line highlight"><span>In NPR with margin</span><strong id="resultNprMargin">-</strong></div>
-        <div class="line"><span id="otherLabel">In EUR</span><strong id="resultOther">-</strong></div>
-        <div class="line highlight"><span id="otherMarginLabel">In EUR with margin</span><strong id="resultOtherMargin">-</strong></div>
+        <div class="line"><span id="label0">In EUR</span><strong id="result0">-</strong></div>
+        <div class="line highlight"><span id="marginLabel0">In EUR with margin</span><strong id="resultMargin0">-</strong></div>
+        <div class="line"><span id="label1">In NPR</span><strong id="result1">-</strong></div>
+        <div class="line highlight"><span id="marginLabel1">In NPR with margin</span><strong id="resultMargin1">-</strong></div>
       </div>
     </div>
 
-    <p class="info"><strong>How it works:</strong> the currency you give uses its selling rate and the currency you get uses its buying rate, both from Nepal Rastra Bank. USD → EUR is USD sell ÷ EUR buy, EUR → USD is EUR sell ÷ USD buy, and the margin raises the rate by that percentage.<br>
+    <p class="info"><strong>How it works:</strong> the currency you give uses its selling rate and the currency you get uses its buying rate, both from Nepal Rastra Bank. For example, USD → EUR is USD sell ÷ EUR buy. NPR always counts as 1, and the margin raises the rate by that percentage.<br>
     Rates are published once a day and are for reference only.</p>
 
     <footer>Built by Darpan Bhandari</footer>

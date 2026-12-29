@@ -158,6 +158,24 @@ input:focus {
   font-size: 16px;
 }
 
+.rate-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  color: #a3a3a3;
+}
+
+.rate-row > :not(:first-child) {
+  text-align: right;
+}
+
+.rate-row strong {
+  color: #ffffff;
+}
+
+.rate-row .with-margin {
+  color: #99CC66;
+}
+
 .info {
   color: #a3a3a3;
   font-size: 14px;

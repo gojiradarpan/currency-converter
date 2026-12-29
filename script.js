@@ -1,7 +1,8 @@
-var usdBuy = null;
-var usdSell = null;
-var eurBuy = null;
-var eurSell = null;
+var currencies = ["USD", "EUR", "NPR"];
+
+// Every rate is in NPR, so 1 NPR is always worth 1 NPR
+var buy = { NPR: 1 };
+var sell = { NPR: 1 };
 var from = "USD";
 
 function formatDate(date) {
@@ -12,51 +13,50 @@ function show(id, number, decimals) {
   document.getElementById(id).textContent = number.toFixed(decimals);
 }
 
+// The currency I give uses its selling rate, the currency I get uses its buying rate
+function getRate(give, get) {
+  return sell[give] / buy[get];
+}
+
 function setFrom(currency) {
   from = currency;
 
   var tabs = document.querySelectorAll("#fromTabs .tab");
-  tabs[0].classList.toggle("active", currency === "USD");
-  tabs[1].classList.toggle("active", currency === "EUR");
+  for (var i = 0; i < tabs.length; i++) {
+    tabs[i].classList.toggle("active", currencies[i] === currency);
+  }
 
-  var other = currency === "USD" ? "EUR" : "USD";
   document.getElementById("amountLabel").textContent = "Amount (" + currency + ")";
-  document.getElementById("otherLabel").textContent = "In " + other;
-  document.getElementById("otherMarginLabel").textContent = "In " + other + " with margin";
-
   calculate();
 }
 
 function calculate() {
-  if (usdSell === null) {
+  if (buy.USD === undefined) {
     return;
   }
 
   var margin = Number(document.getElementById("margin").value) / 100;
-
-  // The currency I give uses its selling rate, the currency I get uses its buying rate
-  var usdToEur = usdSell / eurBuy;
-  var eurToUsd = eurSell / usdBuy;
-  var usdToEurMargin = usdToEur * (1 + margin);
-  var eurToUsdMargin = eurToUsd * (1 + margin);
-
-  show("usdEur", usdToEur, 4);
-  show("usdEurMargin", usdToEurMargin, 4);
-  show("eurUsd", eurToUsd, 4);
-  show("eurUsdMargin", eurToUsdMargin, 4);
-
   var amount = Number(document.getElementById("amount").value);
 
-  if (from === "USD") {
-    show("resultNpr", amount * usdSell, 2);
-    show("resultNprMargin", amount * usdSell * (1 + margin), 2);
-    show("resultOther", amount * usdToEur, 2);
-    show("resultOtherMargin", amount * usdToEurMargin, 2);
-  } else {
-    show("resultNpr", amount * eurSell, 2);
-    show("resultNprMargin", amount * eurSell * (1 + margin), 2);
-    show("resultOther", amount * eurToUsd, 2);
-    show("resultOtherMargin", amount * eurToUsdMargin, 2);
+  // Fill the table with all six directions
+  currencies.forEach(function (give) {
+    currencies.forEach(function (get) {
+      if (give !== get) {
+        var decimals = give === "NPR" ? 6 : 4;
+        show(give + "-" + get, getRate(give, get), decimals);
+        show(give + "-" + get + "-margin", getRate(give, get) * (1 + margin), decimals);
+      }
+    });
+  });
+
+  // Convert the amount into the two other currencies
+  var others = currencies.filter(function (currency) { return currency !== from; });
+  for (var i = 0; i < others.length; i++) {
+    var result = amount * getRate(from, others[i]);
+    document.getElementById("label" + i).textContent = "In " + others[i];
+    document.getElementById("marginLabel" + i).textContent = "In " + others[i] + " with margin";
+    show("result" + i, result, 2);
+    show("resultMargin" + i, result * (1 + margin), 2);
   }
 }
 
@@ -87,15 +87,15 @@ function loadRates() {
       var usd = latest.rates.find(function (r) { return r.currency.iso3 === "USD"; });
       var eur = latest.rates.find(function (r) { return r.currency.iso3 === "EUR"; });
 
-      usdBuy = Number(usd.buy) / usd.currency.unit;
-      usdSell = Number(usd.sell) / usd.currency.unit;
-      eurBuy = Number(eur.buy) / eur.currency.unit;
-      eurSell = Number(eur.sell) / eur.currency.unit;
+      buy.USD = Number(usd.buy) / usd.currency.unit;
+      sell.USD = Number(usd.sell) / usd.currency.unit;
+      buy.EUR = Number(eur.buy) / eur.currency.unit;
+      sell.EUR = Number(eur.sell) / eur.currency.unit;
 
-      show("usdBuy", usdBuy, 2);
-      show("usdSell", usdSell, 2);
-      show("eurBuy", eurBuy, 2);
-      show("eurSell", eurSell, 2);
+      show("usdBuy", buy.USD, 2);
+      show("usdSell", sell.USD, 2);
+      show("eurBuy", buy.EUR, 2);
+      show("eurSell", sell.EUR, 2);
       document.getElementById("status").textContent = latest.date;
 
       calculate();
