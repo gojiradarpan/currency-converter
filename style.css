@@ -151,10 +151,16 @@ input:focus {
   color: #99CC66;
 }
 
+/* Box 1: the bank rates on the left, the highest rates on the right */
+.rates {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
 .best {
-  margin-top: 16px;
-  padding-top: 14px;
-  border-top: 1px solid #2a2a2a;
+  padding-left: 24px;
+  border-left: 1px solid #2a2a2a;
 }
 
 /* Boxes 2 and 3 next to each other */
@@ -166,9 +172,24 @@ input:focus {
 
 /* Small screens: everything goes under each other */
 @media (max-width: 600px) {
+  .rates,
   .row {
     grid-template-columns: 1fr;
+  }
+
+  .rates {
+    gap: 14px;
+  }
+
+  .row {
     gap: 0;
+  }
+
+  .best {
+    padding-left: 0;
+    padding-top: 14px;
+    border-left: none;
+    border-top: 1px solid #2a2a2a;
   }
 }
 
