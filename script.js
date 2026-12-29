@@ -17,6 +17,14 @@ function average(currency) {
   return (Number(currency.buy) + Number(currency.sell)) / 2 / currency.currency.unit;
 }
 
+// Shows how the average was made, e.g. (149.30 + 149.90) ÷ 2
+function showSum(id, currency) {
+  var unit = currency.currency.unit;
+  var buying = (Number(currency.buy) / unit).toFixed(2);
+  var selling = (Number(currency.sell) / unit).toFixed(2);
+  document.getElementById(id).textContent = "(" + buying + " + " + selling + ") ÷ 2";
+}
+
 function getRate(give, get) {
   return rates[give] / rates[get];
 }
@@ -93,6 +101,8 @@ function loadRates() {
       rates.USD = average(usd);
       rates.EUR = average(eur);
 
+      showSum("usdSum", usd);
+      showSum("eurSum", eur);
       show("usdRate", rates.USD, 2);
       show("eurRate", rates.EUR, 2);
       document.getElementById("status").textContent = latest.date;

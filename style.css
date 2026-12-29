@@ -164,6 +164,10 @@ input:focus {
   color: #a3a3a3;
 }
 
+.average-row {
+  grid-template-columns: 1fr 2fr 1.3fr;
+}
+
 .rate-row > :not(:first-child) {
   text-align: right;
 }
