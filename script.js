@@ -6,7 +6,14 @@ function formatDate(date) {
 }
 
 function show(id, number, decimals) {
-  document.getElementById(id).textContent = number.toFixed(decimals);
+  // Shows "-" if someone typed something that is not a number
+  document.getElementById(id).textContent = isNaN(number) ? "-" : number.toFixed(decimals);
+}
+
+// Reads a number from a text box. A comma works too: 2,50 = 2.50. Empty counts as 0.
+function readNumber(id) {
+  var text = document.getElementById(id).value.trim().replace(",", ".");
+  return Number(text);
 }
 
 function calculate() {
@@ -21,8 +28,8 @@ function calculate() {
   show("usdEur", usdToEur, 4);
   show("usdNpr", usdToNpr, 2);
 
-  var margin = Number(document.getElementById("margin").value) / 100;
-  var amount = Number(document.getElementById("amount").value);
+  var margin = readNumber("margin") / 100;
+  var amount = readNumber("amount");
 
   show("resultEur", amount * usdToEur * (1 + margin), 2);
   show("resultNpr", amount * usdToNpr * (1 + margin), 2);
