@@ -157,6 +157,21 @@ input:focus {
   border-top: 1px solid #2a2a2a;
 }
 
+/* Boxes 2 and 3 next to each other */
+.row {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 16px;
+}
+
+/* Small screens: everything goes under each other */
+@media (max-width: 600px) {
+  .row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
 .info {
   color: #a3a3a3;
   font-size: 14px;
