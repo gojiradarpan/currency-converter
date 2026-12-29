@@ -4,6 +4,9 @@ var currencies = ["USD", "EUR", "NPR"];
 var rates = { NPR: 1 };
 var from = "USD";
 
+// Each tab remembers its own amount
+var amounts = { USD: "100", EUR: "", NPR: "" };
+
 function formatDate(date) {
   return date.toISOString().slice(0, 10);
 }
@@ -30,7 +33,10 @@ function getRate(give, get) {
 }
 
 function setFrom(currency) {
+  var input = document.getElementById("amount");
+  amounts[from] = input.value;      // save the amount of the tab I am leaving
   from = currency;
+  input.value = amounts[from];      // bring back the amount of the tab I am opening
 
   var tabs = document.querySelectorAll("#fromTabs .tab");
   for (var i = 0; i < tabs.length; i++) {
