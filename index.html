@@ -19,19 +19,17 @@
 
     <div class="panel">
       <div class="panel-head">
-        <h2>Rates in NPR</h2>
+        <h2>Average rates in NPR</h2>
         <span id="status">Loading...</span>
       </div>
       <div class="lines">
-        <div class="line"><span>USD buying rate</span><strong id="usdBuy">-</strong></div>
-        <div class="line"><span>USD selling rate</span><strong id="usdSell">-</strong></div>
-        <div class="line"><span>EUR buying rate</span><strong id="eurBuy">-</strong></div>
-        <div class="line"><span>EUR selling rate</span><strong id="eurSell">-</strong></div>
+        <div class="line"><span>1 USD</span><strong id="usdRate">-</strong></div>
+        <div class="line"><span>1 EUR</span><strong id="eurRate">-</strong></div>
       </div>
     </div>
 
     <div class="panel">
-      <h2>Best rates</h2>
+      <h2>Conversion rates</h2>
       <div class="field">
         <label for="margin">Margin (%)</label>
         <input type="number" id="margin" step="any" min="0" placeholder="e.g. 15" oninput="calculate()">
@@ -66,7 +64,7 @@
       </div>
     </div>
 
-    <p class="info"><strong>How it works:</strong> the currency you give uses its selling rate and the currency you get uses its buying rate, both from Nepal Rastra Bank. For example, USD → EUR is USD sell ÷ EUR buy. NPR always counts as 1, and the margin raises the rate by that percentage.<br>
+    <p class="info"><strong>How it works:</strong> each currency has one rate, the average of its Nepal Rastra Bank buying and selling rates. For example, USD → EUR is the USD average ÷ the EUR average. NPR always counts as 1, and the margin raises the rate by that percentage.<br>
     Rates are published once a day and are for reference only.</p>
 
     <footer>Built by Darpan Bhandari</footer>

@@ -1,8 +1,7 @@
 var currencies = ["USD", "EUR", "NPR"];
 
 // Every rate is in NPR, so 1 NPR is always worth 1 NPR
-var buy = { NPR: 1 };
-var sell = { NPR: 1 };
+var rates = { NPR: 1 };
 var from = "USD";
 
 function formatDate(date) {
@@ -13,9 +12,13 @@ function show(id, number, decimals) {
   document.getElementById(id).textContent = number.toFixed(decimals);
 }
 
-// The currency I give uses its selling rate, the currency I get uses its buying rate
+// The middle value between the buying and selling rate
+function average(currency) {
+  return (Number(currency.buy) + Number(currency.sell)) / 2 / currency.currency.unit;
+}
+
 function getRate(give, get) {
-  return sell[give] / buy[get];
+  return rates[give] / rates[get];
 }
 
 function setFrom(currency) {
@@ -31,7 +34,7 @@ function setFrom(currency) {
 }
 
 function calculate() {
-  if (buy.USD === undefined) {
+  if (rates.USD === undefined) {
     return;
   }
 
@@ -87,15 +90,11 @@ function loadRates() {
       var usd = latest.rates.find(function (r) { return r.currency.iso3 === "USD"; });
       var eur = latest.rates.find(function (r) { return r.currency.iso3 === "EUR"; });
 
-      buy.USD = Number(usd.buy) / usd.currency.unit;
-      sell.USD = Number(usd.sell) / usd.currency.unit;
-      buy.EUR = Number(eur.buy) / eur.currency.unit;
-      sell.EUR = Number(eur.sell) / eur.currency.unit;
+      rates.USD = average(usd);
+      rates.EUR = average(eur);
 
-      show("usdBuy", buy.USD, 2);
-      show("usdSell", sell.USD, 2);
-      show("eurBuy", buy.EUR, 2);
-      show("eurSell", sell.EUR, 2);
+      show("usdRate", rates.USD, 2);
+      show("eurRate", rates.EUR, 2);
       document.getElementById("status").textContent = latest.date;
 
       calculate();
