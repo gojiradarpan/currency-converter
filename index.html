@@ -15,57 +15,46 @@
     </nav>
 
     <h1>Currency Converter</h1>
-    <p class="intro">Convert between US dollars, euros and Nepali rupees with the latest Nepal Rastra Bank rates.</p>
+    <p class="intro">Convert US dollars to euros and Nepali rupees with the latest Nepal Rastra Bank rates.</p>
 
     <div class="panel">
       <div class="panel-head">
-        <h2>Average rates</h2>
+        <h2>Rates in NPR</h2>
         <span id="status">Loading...</span>
       </div>
       <div class="lines">
-        <div class="rate-row average-row"><span>Currency</span><span>(Buying + selling) ÷ 2</span><span>Value in NPR</span></div>
-        <div class="rate-row average-row"><span>1 USD</span><span id="usdSum">-</span><strong id="usdRate">-</strong></div>
-        <div class="rate-row average-row"><span>1 EUR</span><span id="eurSum">-</span><strong id="eurRate">-</strong></div>
+        <div class="rate-row"><span>Currency</span><span>Buying</span><span>Selling</span></div>
+        <div class="rate-row"><span>1 USD</span><strong id="usdBuy">-</strong><strong class="used" id="usdSell">-</strong></div>
+        <div class="rate-row"><span>1 EUR</span><strong class="used" id="eurBuy">-</strong><strong id="eurSell">-</strong></div>
+      </div>
+      <div class="lines best">
+        <div class="line"><span>Highest rate (uses the green values)</span></div>
+        <div class="line highlight"><span>1 USD in EUR</span><strong id="usdEur">-</strong></div>
+        <div class="line highlight"><span>1 USD in NPR</span><strong id="usdNpr">-</strong></div>
       </div>
     </div>
 
     <div class="panel">
-      <h2>Conversion rates</h2>
+      <h2>Margin</h2>
       <div class="field">
         <label for="margin">Margin (%)</label>
         <input type="number" id="margin" step="any" min="0" placeholder="e.g. 15" oninput="calculate()">
       </div>
-      <div class="lines">
-        <div class="rate-row"><span></span><span>Rate</span><span>With margin</span></div>
-        <div class="rate-row"><span>1 USD = EUR</span><strong id="USD-EUR">-</strong><strong class="with-margin" id="USD-EUR-margin">-</strong></div>
-        <div class="rate-row"><span>1 USD = NPR</span><strong id="USD-NPR">-</strong><strong class="with-margin" id="USD-NPR-margin">-</strong></div>
-        <div class="rate-row"><span>1 EUR = USD</span><strong id="EUR-USD">-</strong><strong class="with-margin" id="EUR-USD-margin">-</strong></div>
-        <div class="rate-row"><span>1 EUR = NPR</span><strong id="EUR-NPR">-</strong><strong class="with-margin" id="EUR-NPR-margin">-</strong></div>
-        <div class="rate-row"><span>1 NPR = USD</span><strong id="NPR-USD">-</strong><strong class="with-margin" id="NPR-USD-margin">-</strong></div>
-        <div class="rate-row"><span>1 NPR = EUR</span><strong id="NPR-EUR">-</strong><strong class="with-margin" id="NPR-EUR-margin">-</strong></div>
-      </div>
     </div>
 
     <div class="panel">
-      <h2>Convert an amount</h2>
-      <div class="tabs" id="fromTabs">
-        <button class="tab active" onclick="setFrom('USD')">From USD</button>
-        <button class="tab" onclick="setFrom('EUR')">From EUR</button>
-        <button class="tab" onclick="setFrom('NPR')">From NPR</button>
-      </div>
+      <h2>Convert from USD</h2>
       <div class="field">
-        <label for="amount" id="amountLabel">Amount (USD)</label>
-        <input type="number" id="amount" step="any" min="0" value="100" placeholder="e.g. 100" oninput="calculate()">
+        <label for="amount">Amount (USD)</label>
+        <input type="number" id="amount" step="any" min="0" value="100" oninput="calculate()">
       </div>
       <div class="lines">
-        <div class="line"><span id="label0">In EUR</span><strong id="result0">-</strong></div>
-        <div class="line highlight"><span id="marginLabel0">In EUR with margin</span><strong id="resultMargin0">-</strong></div>
-        <div class="line"><span id="label1">In NPR</span><strong id="result1">-</strong></div>
-        <div class="line highlight"><span id="marginLabel1">In NPR with margin</span><strong id="resultMargin1">-</strong></div>
+        <div class="line highlight"><span>In EUR</span><strong id="resultEur">-</strong></div>
+        <div class="line highlight"><span>In NPR</span><strong id="resultNpr">-</strong></div>
       </div>
     </div>
 
-    <p class="info"><strong>How it works:</strong> each currency has one rate, the average of its Nepal Rastra Bank buying and selling rates. For example, USD → EUR is the USD average ÷ the EUR average. NPR always counts as 1, and the margin raises the rate by that percentage.<br>
+    <p class="info"><strong>How it works:</strong> it uses the rates that give the highest return from Nepal Rastra Bank. USD → EUR is USD selling ÷ EUR buying, and USD → NPR is USD selling. The margin is added to the converted amounts.<br>
     Rates are published once a day and are for reference only.</p>
 
     <footer>Built by Darpan Bhandari</footer>

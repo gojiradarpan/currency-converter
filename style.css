@@ -81,31 +81,6 @@ h2 {
   color: #ff6b6b;
 }
 
-.tabs {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 12px;
-}
-
-.tab {
-  flex: 1;
-  font-family: inherit;
-  font-size: 13.6px;
-  font-weight: 700;
-  color: #a3a3a3;
-  background: #111111;
-  border: 2px solid #2a2a2a;
-  border-radius: 8px;
-  padding: 6px;
-  cursor: pointer;
-}
-
-.tab.active {
-  color: #111111;
-  background: #99CC66;
-  border-color: #99CC66;
-}
-
 label {
   display: block;
   color: #a3a3a3;
@@ -164,10 +139,6 @@ input:focus {
   color: #a3a3a3;
 }
 
-.average-row {
-  grid-template-columns: 1fr 2fr 1.3fr;
-}
-
 .rate-row > :not(:first-child) {
   text-align: right;
 }
@@ -176,8 +147,14 @@ input:focus {
   color: #ffffff;
 }
 
-.rate-row .with-margin {
+.rate-row .used {
   color: #99CC66;
+}
+
+.best {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #2a2a2a;
 }
 
 .info {
