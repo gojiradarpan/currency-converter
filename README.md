@@ -1,15 +1,16 @@
 # Currency Converter
 
-A small web page that converts between US dollars, euros and Nepali rupees, using the latest exchange rates from Nepal Rastra Bank.
+A small web page that converts US dollars to euros and Nepali rupees, using the latest exchange rates from Nepal Rastra Bank.
 
 🔗 **Live:** https://gojiradarpan.github.io/currency-converter/
 
 ## What it does
 
-- Fetches the latest **USD selling rate** and **EUR buying rate** (in NPR) from the Nepal Rastra Bank API.
-- Works out the **USD → EUR** and **EUR → USD** rates from those two numbers.
-- Has a **margin (%)** box that raises the USD ↔ EUR rate by that percentage.
-- Converts any amount of USD or EUR into NPR and into the other currency, with and without the margin.
+- Fetches the latest **buying and selling rates** for USD and EUR (in NPR) from the Nepal Rastra Bank API.
+- Uses the two rates that give the **highest return**, shown in green: the USD selling rate and the EUR buying rate.
+- Converts any amount of **USD into EUR and NPR** as you type.
+- Has a **margin (%)** box that raises the converted amounts by that percentage.
+- Puts the boxes side by side on wide screens and under each other on small ones.
 
 Nepal Rastra Bank publishes rates once a day, so the page shows the newest day it can find.
 
@@ -17,13 +18,13 @@ Nepal Rastra Bank publishes rates once a day, so the page shows the newest day i
 
 ```
 USD → EUR = USD selling rate ÷ EUR buying rate
-EUR → USD = EUR buying rate ÷ USD selling rate
-rate with margin = rate × (1 + margin / 100)
+USD → NPR = USD selling rate
+result    = amount × rate × (1 + margin / 100)
 ```
 
 ## Data source
 
-[Nepal Rastra Bank Forex API (v1)](https://www.nrb.org.np/api-docs-v1). Rates are for reference only.
+[Nepal Rastra Bank Forex API (v1)](https://www.nrb.org.np/api-docs-v1). Rates are for reference only. A bank would normally pay less, because it uses the opposite rates.
 
 ## Built with
 
