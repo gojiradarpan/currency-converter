@@ -30,16 +30,6 @@ result    = amount × rate × (1 + margin / 100)
 
 Plain HTML, CSS and JavaScript (index.html, style.css and script.js), no frameworks. Hosted with GitHub Pages.
 
-## Run it locally
-
-```
-git clone https://github.com/gojiradarpan/currency-converter.git
-cd currency-converter
-open index.html # macOS
-```
-
-On Windows or Linux, just double-click index.html.
-
 ## Part of my portfolio
 
 This is one of my personal projects: https://gojiradarpan.github.io/my-website/
