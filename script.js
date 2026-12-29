@@ -46,10 +46,12 @@ function calculate() {
 
   if (from === "USD") {
     show("resultNpr", amount * usdSell, 2);
+    show("resultNprMargin", amount * usdSell * (1 + margin), 2);
     show("resultOther", amount * usdToEur, 2);
     show("resultOtherMargin", amount * usdToEurMargin, 2);
   } else {
     show("resultNpr", amount * eurBuy, 2);
+    show("resultNprMargin", amount * eurBuy * (1 + margin), 2);
     show("resultOther", amount * eurToUsd, 2);
     show("resultOtherMargin", amount * eurToUsdMargin, 2);
   }
