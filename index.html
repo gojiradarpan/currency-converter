@@ -23,8 +23,10 @@
         <span id="status">Loading...</span>
       </div>
       <div class="lines">
+        <div class="line"><span>USD buying rate</span><strong id="usdBuy">-</strong></div>
         <div class="line"><span>USD selling rate</span><strong id="usdSell">-</strong></div>
         <div class="line"><span>EUR buying rate</span><strong id="eurBuy">-</strong></div>
+        <div class="line"><span>EUR selling rate</span><strong id="eurSell">-</strong></div>
       </div>
     </div>
 
@@ -60,7 +62,7 @@
       </div>
     </div>
 
-    <p class="info"><strong>How it works:</strong> it uses the USD selling rate and the EUR buying rate from Nepal Rastra Bank. USD → EUR is USD sell ÷ EUR buy, and the margin raises the rate by that percentage.<br>
+    <p class="info"><strong>How it works:</strong> the currency you give uses its selling rate and the currency you get uses its buying rate, both from Nepal Rastra Bank. USD → EUR is USD sell ÷ EUR buy, EUR → USD is EUR sell ÷ USD buy, and the margin raises the rate by that percentage.<br>
     Rates are published once a day and are for reference only.</p>
 
     <footer>Built by Darpan Bhandari</footer>
